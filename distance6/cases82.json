@@ -1,0 +1,44 @@
+{
+  "21-layer": {
+    "companion": 20,
+    "represented": 6585532,
+    "rows": 457221,
+    "sha256": "3b18a1c0194133183816b2112125c13291898cee01d88b374f23ed9e91841e81",
+    "visits": 33189187552
+  },
+  "21-narrow": {
+    "companion": 20,
+    "represented": 7801,
+    "rows": 6070,
+    "sha256": "c5e4aba5c44ff548d4e1a1f6bd91b891ea613626e75973fc9f58b2d0139e0704",
+    "visits": 546810145
+  },
+  "22": {
+    "companion": 20,
+    "represented": 2153555,
+    "rows": 65757,
+    "sha256": "4215d86230bd77924efc5fb631ea867e51266fd540ecf62d7c9bdef340c4d406",
+    "visits": 40885784814
+  },
+  "25": {
+    "companion": 19,
+    "represented": 146091,
+    "rows": 3459,
+    "sha256": "743eff8ef07d48382f5c9d275b1b09675ad1b08070655ebb1f7eba4f70a06ef7",
+    "visits": 38962359
+  },
+  "28": {
+    "companion": 18,
+    "represented": 4957,
+    "rows": 1159,
+    "sha256": "3696c21ff8c8de25ecabc85fd96da6b91fb7eb7ae48d7bda8522d3239da41616",
+    "visits": 785498
+  },
+  "31": {
+    "companion": 17,
+    "represented": 16,
+    "rows": 16,
+    "sha256": "573d5d8c77e7985ef4b45e94d7f2eef7622819172584b8700a2c5064bcfc9452",
+    "visits": 0
+  }
+}

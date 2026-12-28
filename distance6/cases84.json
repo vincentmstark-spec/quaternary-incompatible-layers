@@ -1,0 +1,30 @@
+{
+  "22": {
+    "companion": 21,
+    "represented": 2153555,
+    "rows": 65757,
+    "visits": 40540275218,
+    "sha256": "4215d86230bd77924efc5fb631ea867e51266fd540ecf62d7c9bdef340c4d406"
+  },
+  "25": {
+    "companion": 20,
+    "represented": 146091,
+    "rows": 3459,
+    "visits": 37783740,
+    "sha256": "743eff8ef07d48382f5c9d275b1b09675ad1b08070655ebb1f7eba4f70a06ef7"
+  },
+  "28": {
+    "companion": 19,
+    "represented": 4957,
+    "rows": 1159,
+    "visits": 772753,
+    "sha256": "3696c21ff8c8de25ecabc85fd96da6b91fb7eb7ae48d7bda8522d3239da41616"
+  },
+  "31": {
+    "companion": 18,
+    "represented": 16,
+    "rows": 16,
+    "visits": 0,
+    "sha256": "573d5d8c77e7985ef4b45e94d7f2eef7622819172584b8700a2c5064bcfc9452"
+  }
+}

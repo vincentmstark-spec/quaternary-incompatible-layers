@@ -1,0 +1,420 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,top=.93in,bottom=.92in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{153349}
+\definecolor{accent}{HTML}{00695D}
+\hypersetup{hypertexnames=false,colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,pdfauthor={Vincent M. Stark},pdftitle={Incompatible layers in quaternary codes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}QUATERNARY CODES\quad / \quad LAYER BOUNDS}
+\fancyhead[R]{\small\sffamily\color{ink}RESEARCH PREPRINT}
+\fancyfoot[L]{\small\sffamily\color{ink}Vincent M. Stark\enspace / \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\subh}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\Z}{\mathcal{Q}}
+\newcommand{\ds}{\operatorname{dist}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Incompatible layers in quaternary codes\par}
+{\sffamily\large Vincent M. Stark}\quad{\small\sffamily\href{https://orcid.org/0009-0007-8910-7064}{ORCID 0009-0007-8910-7064}}\par
+
+\textbf{Abstract.} We give computer-assisted proofs of two upper bounds on codes over four symbols. At length eight and minimum distance five there are at most 96 words. At length nine and distance six there are at most 82. Both proofs allow arbitrary nonlinear codes. We enumerate large sections and test which pairs can coexist. For the second bound we also exploit constraints on symbol counts across all positions.
+
+\head{How long must an identifier be?}
+A reader must distinguish 100 identifiers despite two wrong symbols. Eight positions cannot suffice by the first bound. Nine suffice by a known construction [2]. If one additional symbol may be erased at a known position, the second bound rules out nine positions. Ten suffice.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Errors allowed & Distance & ID counts & Shortest length\\
+\midrule
+Two substitutions & 5 & 97--256 & 9\\
+Two substitutions and one erasure & 6 & 83--256 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, correcting \(t\) substitutions and \(e\) erasures requires distance at least \(2t+e+1\). Two closer words can be made indistinguishable by erasing up to \(e\) disagreements and dividing the rest between two error sets of size at most \(t\). Conversely, a common reading could hide at most \(2t+e\) disagreements. The table uses existing 256-word codes [2] and the fact that any shorter code could be padded by fixed letters. The new exclusions relative to [2] concern counts 97--128 and 83--120 respectively.
+
+\subh{Road map}
+Part I rules out 97 words by proving that two large layers cannot coexist. Part II restarts the argument for distance six. A hypothetical 83-word code forces almost equal symbol counts in every position. This gives a second way to rule out a companion layer. The final pages give commands for regenerating both calculations. Section numbers are local to each part. References are collected at the end.
+
+\smallskip
+\textit{Computational preprint. AI assistance is described in the contribution statement. The proofs await external review.}
+\newpage
+\fancyhead[L]{\small\sffamily\color{ink}QUATERNARY CODES\quad / \quad PART I}
+\head{Part I\quad Eight positions and distance five}
+\head{1\quad The three exclusions}
+Take the alphabet \(\Z=\{0,1,2,3\}\) and let \(\ds\) denote Hamming distance. As usual, \(A_4(n,d)\) is the maximum size of a subset of \(\Z^n\) of minimum distance at least \(d\). Two subsets \(X,Y\subseteq\Z^7\) are \emph{compatible layers} if each has minimum distance at least five and
+\[
+                  \ds(x,y)\ge4 \qquad (x\in X,\ y\in Y).
+\]
+We prove the following finite lemma in Sections 2--6.
+
+\textbf{Lemma.} A layer has at most 32 words. No pair of compatible layers has any of the following sizes, even after deletion of other words.
+\[
+             (25,24),\qquad (28,23),\qquad (29,22).
+\]
+
+\textbf{Theorem.} \(A_4(8,5)\le96\).
+
+\textit{Proof.} Suppose we have 97 words. Split on the first position and delete it. The four layers are pairwise compatible. Write their sizes in decreasing order as \(a\ge b\ge c\ge d\). Then
+\[
+   25\le a\le32,\qquad b\ge\lceil(97-a)/3\rceil.
+\]
+If \(a\le27\) then \(b\ge24\). If \(a=28\) then \(b\ge23\). If \(a\ge29\) then \(b\ge22\). In each case we can delete words to obtain one of the forbidden pairs. The same argument applies to any larger code by taking a 97-word subset. \hfill\(\square\)
+
+Kapralov [1] proved the sharp length-seven bound of 32. This gives 128 by shortening alone. The improvement comes from bounding the size of a second layer conditional on the first. Our calculation also recovers the 32 bound.
+
+\newpage
+\head{2\quad From layers to six-position sections}
+An isometry permutes positions and independently permutes the four letters in each position. Replacing a layer by its image preserves the possible sizes of a companion, since we can apply the same map to the companion.
+
+Begin with a 25-word layer \(X\). All larger layers needed for the proof will be generated by extension. A \emph{section} consists of the words bearing a given letter in a given position, with that position deleted. Each section has distance at least five and size at most nine. Indeed in ten words each position gives at least eight agreeing pairs, by balancing the multiplicities as \(3,3,2,2\). Six positions would give at least 48 agreements over 45 pairs, each allowed at most one.
+
+Choose a largest section \(A\) among the 28 choices and write \(h=|A|\). Then \(7\le h\le9\). Write \(B,C,D\) for the other sections in this position, in order of decreasing sizes \(b\ge c\ge d\). Across sections the minimum distance is four.
+
+\subh{Encoding a section by pairs of rows}
+Label the rows \(0,\ldots,h-1\). A column is a partition of the rows into at most four classes, where a class consists of rows bearing the same symbol. Its edge set consists of the unordered pairs in the same class. This edge set determines the column up to renaming its symbols. Minimum distance five is equivalent to disjointness of the edge sets of the six columns.
+
+For \(h=7,8\), the least possible number \(m\) of edges in a column is \(h-4\), by balancing. Call a column with exactly \(m\) edges light. The total number of edges beyond the six minima is at most \(\binom h2-6m\). This is three for \(h=7\) and four for \(h=8\). There must be at least two light columns. A heavier column with more edges than the minimum plus this entire allowance can be discarded.
+
+\subh{Enumeration up to equivalence}
+All light columns are equivalent under row permutations. Choose the first light column as a fixed standard partition. For a second light column, enumerate the possible disjoint choices up to permutations fixing the first. To obtain the transformations, run over all permutations of the rows and tabulate the images of each ordered pair of template columns and the inverse maps. The program checks coverage of every ordered pair of disjoint light columns.
+
+For each template choose four more partitions in increasing order, enforcing disjointness and the edge budget. Since each edge set is nonempty, no column can occur twice. Store the six columns in sorted order. Call the resulting sets of columns \emph{placements}. Every section can be put into this list by first selecting an ordered pair of light columns, mapping them to a template, and finally reordering the rest.
+
+\newpage
+\head{3\quad Representatives and the second section}
+
+For a placement, take every ordered pair of its light columns and apply every recorded map carrying that pair to the corresponding template. Sort the images of the six columns. These are exactly its equivalent placements in the list. Indeed a row permutation carrying the placement into the list must carry a pair onto the marked template of the image. Mark the entire class as covered and keep one member. The maps returning it to itself supply its row stabilizer. The union of these disjoint classes is checked against the set of placements.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Rows & Eligible columns & Templates & Placements & Classes\\\midrule
+7 &525&3&6,009&164\\
+8 &2,135&2&2,558&34\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each eight-row section test all \(4^6\) possible extra rows at distance at least five. There is just one successful extension in the list, consistent with the uniqueness theorem of [1]. Every nine-row section occurs in this way since it contains an eight-row section. We retain the identity as its only required symmetry. The resulting 199 seeds are generated from scratch by \texttt{seed.py}.
+
+\subh{A graph depending on the first section}
+For each relevant seed form the set
+\[
+  V_A=\{v\in\Z^6:\ \ds(v,x)\ge4\text{ for every }x\in A\}.
+\]
+On this set let \(G\) join vertices at distance at least five and \(H\) join those at distance at least four. The other sections are cliques of \(G\). Between sections every edge must belong to \(H\). Both graphs have no loops. Sets of vertices are represented as bit vectors.
+
+We can restrict the first vertex of \(B\). Convert each row symmetry of \(A\) to a position permutation and symbol permutations by matching the six column partitions. The program checks these maps on all seed rows. Make the vertex orbits consecutive in an ordering of \(V_A\). For each orbit the program checks that every vertex is the image of its first vertex and every supplied map preserves the orbit.
+
+Among the remaining sections of size \(b\), choose one meeting the first orbit attained by their union. Call it \(B\). Map a vertex of this intersection to the first vertex of that orbit. It is now the least vertex of \(B\), and precedes all vertices of any other section of size \(b\). This operation imposes no restriction on smaller sections. 
+
+\newpage
+\head{4\quad Constructing the 25-word layers}
+Three cases cover all possible frequency patterns.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item The maximum \(h\) is eight or nine.
+\item The maximum is seven and some position has two or more sevens. Choose that position and take \(A\) with the fewest distance-five pairs among its seven-word sections. A seven-word \(B\) must have at least as many.
+\item The maximum is seven and no position has two sevens. Then every position has frequencies \(7,6,6,6\), since \(7+3\cdot6=25\).
+\end{enumerate}
+In case 1 enumerate \(b=\lceil(25-h)/3\rceil,\ldots,h\). If \(b=9\), then \(h=9\). An explicit clique search in \(G\) on the nine-row seed excludes a second nine. In case 2 use \(b=7\). Section 5 describes case 3.
+
+For each permitted initial vertex list the \(b\)-cliques of \(G\) in increasing order. Intersect the later vertices with the \(G\)-neighbours of each vertex added. Track the common \(H\)-neighbours \(U\) for the last two sections. Once \(B\) is complete, discard \(|U|<25-h-b\) and apply the pair count test in case 2.
+
+For \(b\ge c\ge d\ge0\) with \(c+d=25-h-b\), list the \(c\)-cliques in \(G[U]\). List each \(d\)-clique within \(U\) in the common \(H\)-neighbours of the \(c\)-clique. This includes the empty final section. If \(b=c\), require the least vertex of \(C\) to follow the chosen first vertex of \(B\). If \(c=d\) exchange their names to put the least vertex of \(C\) first. The direct fallback can omit these ordering restrictions, producing extra copies.
+
+When \(|U|\le128\) the program compresses each adjacency row to the positions of \(U\) and packs it into 64 or 128 bits. Larger sets use the direct search. No size limit discards a branch. At a leaf restore the section labels, discard any layer with a section larger than \(h\) and check the pair distances.
+
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Case & Completed \(B\)'s & Emitted layers & Stored lists\\\midrule
+1 &66,041,645 &167,167&8,206\\
+2 &444,720,132 &8,813&1,392\\
+3 &6,954,528,960 &117&88\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\head{5\quad Balanced positions and extensions}
+In case 3 fix \(A\) and enumerate six-word \(B\)'s as before. All three remaining sections have size six, so all vertices of \(C,D\) must follow the chosen first vertex of \(B\). Maintain the sets of eligible vertices for \(C\) and \(D\) separately. Remove all candidates from a set once its section has six members.
+
+Track the counts of the 24 position-letter pairs in the other six positions. The desired counts are six or seven. Discard any state with an eight. If a count is below six, at least one more vertex bearing that letter there is necessary. Choose such a requirement, favoring those with few available vertices, and restrict the next choice to the union of the two sets meeting the requirement. If all counts are at least six, use the whole union.
+
+Branch on the least vertex of this union used in the remaining solution. Remove that vertex and all earlier vertices \emph{in the chosen union} from both sets. Try either permitted assignment, using \(C\) for the first choice by symmetry. Intersect the chosen section with the \(G\)-neighbours and the other with the \(H\)-neighbours. Repeat the same requirement if it still falls short. Every completion has a least required vertex at each step, proving coverage. Check both the counts and the distances at each leaf.
+
+To merge emissions, reorder letters and positions using numerical scores, then sort the words. Only equality of complete transformed lists merges records. Each transformation is an isometry even if the scores tie or wrap in unsigned arithmetic. The counts in Section 4 include equivalent copies.
+
+\subh{Building all layers of sizes 28 and above}
+Any layer with at least 28 words contains a 25-word subset in case 1 or 2. If it has a section with eight or more words, retain eight from that section. Otherwise it has exactly 28 words and all positions have four sevens. Remove three from one section. Thus we need only the first 9,598 stored lists.
+
+For each list, form all length-seven words at distance at least five from the list. Add each in turn, restricting future choices to earlier candidates at distance at least five from it. This enumerates every extension in decreasing order. Store sizes 28 and 29 by the same isometries. The counts at the successive sizes are
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+25&26&27&28&29&30&31&32\\\midrule
+9,598&46,402&119,969&189,164&185,371&110,502&36,834&5,262\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is no extension to size 33. This verifies the size cap used in Section 1.
+
+\newpage
+\head{6\quad Excluding the companion}
+Given a stored list \(X\), form the following graph by checking the full seven-position space.
+\[
+ V_X=\{y\in\Z^7:\ \min_{x\in X}\ds(x,y)\ge4\},\qquad
+ \{y,z\}\in E_X\quad\Longleftrightarrow\quad \ds(y,z)\ge5.
+\]
+A companion of size \(r\) exists exactly when this graph contains an \(r\)-clique. Partition \(V_X\) into four buckets by a position chosen using the bucket sizes. This choice affects only traversal order. Each bucket can contribute at most nine vertices by the six-position counting argument.
+
+\subh{A changing lower bound for the next bucket}
+A state has candidate sets \(P_i\), caps \(u_i\) and \(t\) vertices still required. Initially \(u_i=9\) and \(t=r\). Return success if \(t=0\). Otherwise replace each cap by \(\min(u_i,|P_i|)\) and let \(s=\sum_i u_i\). A sum \(s<t\) gives failure.
+
+Mark the positive caps as unprocessed. Let \(k\) be the number still unprocessed and \(m\) be \(t\) minus the sum of the processed caps. While \(k>0\), put \(q=\lceil m/k\rceil\). Take an unprocessed bucket \(j\), preferring one whose cap is below \(q\), then a small candidate set. When \(u_j\ge q\), enumerate every clique \(W\) in that bucket satisfying
+\[
+          \max(q,t-s+u_j)\le |W|\le\min(t,u_j).
+\]
+For each such choice, set its cap to zero, restrict every other bucket to the common neighbours of \(W\), and recurse with \(t-|W|\) required. Return success for any successful child.
+
+After unsuccessful trials, replace \(u_j\) by \(\min(u_j,q-1)\), mark it processed and update \(s,m,k\). This is safe because every solution using at least \(q\) vertices there has just been tested, including every size allowed by the other caps. The lower bound starts positive and remains positive, since \(m-(q-1)>0\). Thus exhausting all buckets would leave a positive unmet requirement. This proves completeness by induction on the number of positive caps in a recursive call.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(n\)&\(r\)& Occurrences & Lists checked & Successful lists\\\midrule
+25&24&176,097&9,686&0\\
+28&23&189,164&8,347&0\\
+29&22&185,371&2,726&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+No node or time limit is used. The three exclusions complete the finite lemma.
+
+\newpage
+\head{7\quad Consequences and comparison}
+Deleting one position reduces Hamming distance by at most one and preserves distinctness when the initial distance exceeds one. Choosing a largest symbol class and deleting its common position preserves distance and keeps at least one fourth of the words. Thus
+\[
+          A_4(n+1,d+1)\le A_4(n,d),\qquad
+          A_4(n+1,d)\le4A_4(n,d).
+\]
+Applying these inequalities to the theorem yields the following table. Each comparison gives the smallest public upper bound located during the review. The six consequences are direct applications of the inequalities above.
+
+\begin{center}
+\begin{tabular}{@{}crrrl@{}}
+\toprule
+\((n,d)\)& Lower [2]& Prior upper & Part I & Comparison source\\\midrule
+\((8,5)\)&76&128&\textbf{96}&Brouwer [2]\\
+\((9,5)\)&256&512&384&Brouwer [2]\\
+\((10,5)\)&1,024&2,015&1,536&KARMA Research [5]\\
+\((11,5)\)&4,096&6,225&6,144&Vander Galien [6]\\
+\((9,6)\)&76&120&96&Polak [3]\\
+\((10,6)\)&256&480&384&Polak [3]\\
+\((11,6)\)&1,024&1,653&1,536&KARMA Research [5]\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 76-word construction of Laaksonen and \"Osterg{\aa}rd [4] gives the best lower bound we located at \((8,5)\). No equality is asserted in this table. A better upper bound gives no additional labels for a practical system. The table compares unrestricted codes under Hamming distance. Applications with other error models or restrictions on the symbols need separate analysis.
+
+\subh{Replication and limits}
+The verification package regenerates the 199 seeds and processes 363 cases, since each seven-row seed is used twice. It checks the indices, the number of occurrences, the stored lists and their hashes. It checks the distances again by testing injectivity of all 35 projections onto three of the seven positions. Two positive controls recover feasible companions of sizes 6 and 21 for layers of sizes 25 and 29 respectively.
+
+The first computation used a different companion search. It kept the threshold fixed during each pass over the four buckets and used a different choice of partition. The subsequent verifier raises the threshold when earlier buckets have proved too small. Both searches checked all 20,759 lists. The two calculations share parts of the enumeration code and were carried out within one project. The mathematical reductions and the programs warrant independent review.
+
+Even for the two closest forbidden sizes, compatibility involves only two of the four layers. Such tests do not characterize simultaneous compatibility of all four. Further progress could exploit the need to fit two more large layers alongside every compatible pair.
+
+\newpage
+\fancyhead[L]{\small\sffamily\color{ink}QUATERNARY CODES\quad / \quad PART II}
+\head{Part II\quad Nine positions and distance six}
+\head{1\quad A reduction to layers}
+Let \(\Z=\{0,1,2,3\}\) and let \(A_4(n,d)\) denote the largest possible size in \(\Z^n\) at minimum distance at least \(d\). A \emph{layer} is a subset of \(\Z^8\) of minimum distance at least six. Two layers are compatible if every pair formed from different layers has distance at least five. In any one coordinate of a length-nine code, the four letters partition the code into four compatible layers after deletion of that coordinate.
+
+\subh{Small sections}
+A layer has at most 32 words. Indeed, fixing one more letter and deleting its coordinate gives a length-seven code of distance six, so any two words there agree at most once. Nine words would have at least
+\[
+ 7\left(\binom32+3\binom22\right)=42>\binom92
+\]
+agreements by balancing the four symbol counts. This excludes nine, and each letter therefore occurs at most eight times in every coordinate of a layer.
+
+\subh{Two finite exclusions}
+The proof uses the following facts, established computationally in Sections 3--6.
+\begin{enumerate}
+\item Compatible layers cannot have any of the following four size pairs
+\[
+                (22,20),\qquad(25,19),\qquad(28,18),\qquad(31,17).
+\]
+\item For each layer \(A\) of size 21, there is a position and letter with frequency \(f\) in \(A\) for which \emph{no} compatible layer of size 20 has frequency at least \(\lceil(20-f)/3\rceil\) there.
+\end{enumerate}
+Different layers may have different choices of position and letter in the second assertion. Only the existence of one failing choice per layer is required.
+
+\newpage
+\head{2\quad Why the exclusions suffice}
+\textbf{Theorem.} \(A_4(9,6)\le82\).
+
+\emph{Proof.} Restrict any proposed larger code to 83 words. In any chosen position, a largest layer has size \(a\) between 21 and 32. Another layer has at least \(\lceil(83-a)/3\rceil\) words. The first exclusion applies throughout the following ranges, by taking subsets.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Largest size \(a\)&Retain in first layer&Retain in second layer\\
+\midrule
+\(22,23,24\)&22&20\\
+\(25,26,27\)&25&19\\
+\(28,29,30\)&28&18\\
+\(31,32\)&31&17\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus every position has three frequencies of 21 and one of 20.
+
+Choose a layer \(A\) of size 21. Use its specified position and letter in the second exclusion. Since the letter occurs at least 20 times globally, it must occur at least \(\lceil(20-f)/3\rceil\) times in one of the three remaining layers. That layer has at least 20 words. Retain 20 of them, keeping the required number with this letter. This contradicts the second exclusion. \(\square\)
+
+\subh{Consequences}
+Fix a most frequent letter and delete its position. At least one quarter of the original words remain, at the same minimum distance. Iterating gives the following bounds. The lower bounds are from the public table [2]. None is increased by the proof.
+\begin{center}
+\begin{tabular}{lrrrl}
+\toprule
+Cell & Lower & Prior upper & Here & Prior source\\
+\midrule
+\(A_4(9,6)\)&76&120&\textbf{82}&Polak [3]\\
+\(A_4(10,6)\)&256&480&328&Polak [3]\\
+\(A_4(11,6)\)&1,024&1,653&1,312&K$\Lambda$RMA [5]\\
+\(A_4(12,6)\)&4,096&5,814&5,248&K$\Lambda$RMA [5]\\
+\bottomrule
+\end{tabular}
+\end{center}
+Part I gives intermediate values \(96,384,1536\) for the first three rows by puncturing. The argument here does not depend on that calculation. Notice that distance six corrects two arbitrary substitutions and allows detection of a third under bounded-distance decoding. The proof above does not imply an 82-word construction.
+
+\newpage
+\head{3\quad Generating all large sections}
+We need layers of sizes \(a\) equal to \(21,22,25,28,31\). Choose a most frequent position-letter combination. Its frequency \(h\) is at least \(\lceil a/4\rceil\), hence at least six, and at most eight. Bring this position to the front and call its chosen letter zero. The suffixes in this section are \(h\) words of length seven at mutual distance at least six.
+
+\subh{An exact representation by edge sets}
+Number the rows \(1,\ldots,h\). A column partitions these rows into at most four classes. Record an edge between each two rows in the same class, so isolated vertices are singleton classes. This determines the column up to renaming its symbols. The seven edge sets must be pairwise disjoint, since a repeated edge is a pair agreeing in two positions. Conversely disjoint edge sets give a valid section.
+
+The fewest edges in one partition is \(h-4\), by balancing. The spare edge budget \(\binom h2-7(h-4)\) is respectively \(1,0,0\). Generate every partition with at most the minimum plus the budget, introducing new labels in order of first occurrence. We can fix the first column to one minimum partition, since there are at least six minimum columns and all minimum partitions are equivalent by relabeling the rows. Choose one representative for the second minimum column under the stabilizer of the first. Then choose five further partitions in increasing order, maintaining disjointness and the total budget.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+\(h\)&Budget&Columns&Second choices&Placements&Classes\\
+\midrule
+6&1&80&5&1,115&32\\
+7&0&105&3&94&7\\
+8&0&105&2&94&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+A placement here is an unordered set of seven partitions reached by the normalization. To identify equivalent placements, try each ordered pair of minimum partitions in the placement and every row permutation taking that pair to one of the chosen beginnings. Sort the transformed partitions. These trials include every equivalence between normalized placements, since its preimages of the two initial columns occur among the ordered pairs tried. Retain one representative per class and all permutations giving the same placement. This is the procedure in \texttt{seed.py}. It constructs all 45 starting sections in memory, without a classification database.
+
+\newpage
+\head{4\quad From a section to a whole layer}
+For each chosen section \(H\), list all \(4^7\) suffixes and retain each at distance at least five from every word of \(H\). These are precisely the candidates for the other three letters in the selected position. Write the remaining sizes as \(b\ge c\ge e\ge0\), with \(h\ge b\) and \(b+c+e=a-h\). We require suffix distances at least six within each group and at least five between different groups.
+
+\subh{Eliminating equivalent beginnings}
+A row permutation preserving the partition set takes each partition to a partition of the set. It induces an isometry on the suffixes by permuting the seven coordinates and relabeling symbols within each. Every map used is checked to induce the given permutation of \(H\). Divide the candidate suffixes into intervals, each consisting of one representative and its images. The code verifies that the displayed maps preserve these intervals. In particular every member can be taken to the first element of its interval by an inverse isometry.
+
+Order candidates by these intervals. For the group of size \(b\), insist that its least member is the first member of an interval. This loses nothing. Select the earliest interval represented in that group, move a member to its beginning and apply the isometry to all groups. Equal-sized groups can be renamed, so ties may be settled by the smallest chosen member. Where this is used for \(b=c\), take the earliest interval in all groups tied for largest before moving the member. A tie \(c=e\) can likewise be settled by putting the smaller minimum first. The implementation sometimes retains both orders.
+
+\subh{Recursion}
+Try increasing members inside each group. At each choice intersect the candidates for this group with the distance-six list of the chosen suffix, and those for later groups with its distance-five list. Prune if too few candidates remain. Try every permissible value of \(b,c,e\). With at most 128 residual candidates reindex the lists as bit masks, retaining both distance relations. The fallback for wider sets performs the same intersections directly. On completion, reject any result with a letter occurring more than \(h\) times in any other column, and check all pair distances.
+
+There is one deliberate split. For \(a=21,h=6\), the routine \texttt{layer.cpp} takes \(b=6\). If some column at maximum six has two sixes we can use that column. If none does, every column has frequencies \(6,5,5,5\), treated on the next page. For \(h=7,8\) the same general routine works without this split.
+
+\newpage
+\head{5\quad The balanced case and the companion test}
+\subh{The case with \(6,5,5,5\) in every column}
+For this case \texttt{narrow.cpp} takes \(b=c=e=5\). It uses the same normalization of the first two groups \(H\) and the group of size \(b\), with the smallest selected suffix of the three size-five groups placed first. Now ten more suffixes are required. Each of the 28 position-letter counts in the seven remaining columns has lower limit five and upper limit six. Maintain two pools of admissible suffixes, one per remaining group.
+
+Choose a deficient count. The union of the pools must contain at least as many eligible suffixes contributing to that count as the deficit. If it does, branch on the least such suffix used by a completion. All earlier suffixes for that count are removed from \emph{both} pools, and the chosen one is assigned to either group in which it is available. Intersect with the distance lists as before. Interchanging the two groups permits the first assignment to use the first group. Continue filling the selected count if necessary. If all lower limits hold before the ten choices are complete, branch on the least remaining chosen suffix in the union. Each permitted completion follows one of these paths.
+
+The optimized routine packs the 28 counts in four-bit fields. Reaching seven can be tested by adding one to each field and checking the top bits. The wider fallback may postpone some rejections to the leaf. All reported leaves have their counts and distances checked again.
+
+\subh{When two lists can share a test}
+For a successful first layer, the two programs choose a permutation of the positions and a permutation of the four symbols per position by a deterministic scoring rule. They store the entire sorted list of images. Tests are merged only for equal lists in the same batch. The scores are not used as identifiers. Ties or unsigned overflow in this ordering heuristic do not discard inequivalent layers. We make no claim that this gives canonical representatives.
+
+\subh{The possible second layer}
+For each stored list \(A\), generate exactly
+\[
+       W(A)=\{y\in\Z^8:\ds(y,x)\ge5\text{ for every }x\in A\}.
+\]
+The general program scans all 65,536 words. For 21-word lists an accelerated program splits \(y\) and \(x\) into halves. For a chosen first half of \(y\) intersect the lists of second halves at distance at least \(5-\ds(y_{\rm first},x_{\rm first})\) from \(x_{\rm second}\) for all \(x\). These rules are identical by additivity of distance on disjoint positions.
+
+\newpage
+\head{6\quad The finite exclusions}
+Partition \(W(A)\) by one position into four buckets. For \(|A|\ge22\) the choice affects speed only. For \(|A|=21\) choose one of the 32 position-letter pairs. If its frequency in \(A\) is \(f\), put \(u=\lceil(20-f)/3\rceil\). Minimize the bucket size plus \(50(6-u)\). First choose between \(u\) and eight words from this bucket. Keep only words at distance at least six from each selected word and search for the balance of 20 words among the other buckets. This is where the global lower limit of 20 words in each letter class enters the test.
+
+\subh{Exhaustive bucket recursion}
+Each bucket has capacity at most eight by Section 1. Bound it also by its remaining pool size and by any previously established cap. If the sum is smaller than the required size, return failure. Otherwise, with \(l\) still needed, at least one of \(k\) available buckets contributes at least \(\lceil l/k\rceil\). Try buckets in a convenient order. For the current bucket enumerate every compatible subset from that threshold to its cap, also requiring that the other caps can supply the balance. Use a fixed index order, intersecting with the distance-six lists at every step. After selecting a complete subset, retire that bucket and recurse on the reduced pools in the remaining buckets.
+
+If the current branch fails, its bucket contributes at most the threshold minus one, or its previous cap if lower. Retain this updated cap. Subtract the caps of the buckets already tried from \(l\) and take a fresh ceiling over untried buckets. This is still a necessary average. When a later branch is taken, earlier buckets can still contribute up to their reduced caps. This covers every completion. No node or time cutoff is used.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+First layer&Target&Occurrences&Lists tested&Successes\\
+\midrule
+21, balanced&20&7,801&6,070&0\\
+21, other&20&6,585,532&457,221&0\\
+22&20&2,153,555&65,757&0\\
+25&19&146,091&3,459&0\\
+28&18&4,957&1,159&0\\
+31&17&16&16&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Occurrences count generated layers before merging equal image lists. For 21 only the required concentrated companion is tested. The last four rows exclude \emph{every} compatible companion at the indicated size. Together these facts prove exactly the two exclusions in Section 1.
+
+\newpage
+\fancyhead[L]{\small\sffamily\color{ink}QUATERNARY CODES\quad / \quad VERIFICATION}
+\head{Reproducing both calculations}
+\subh{Part I\quad Distance five}
+
+In a Linux shell run the following command from the \texttt{bounds96} directory. Use Python 3.10 or later with assertions enabled and a C++20 compiler supporting unsigned 128-bit integers.
+\begin{verbatim}
+python3 -I -B verify.py --jobs 4
+\end{verbatim}
+The wrapper compiles four executables and rebuilds the lists in a temporary directory. The default is one job. Up to six are allowed. The last line of a successful full run starts with \texttt{FULL REGENERATION PASSED}. The alternative
+\begin{verbatim}
+python3 -I -B verify.py --quick --jobs 4
+\end{verbatim}
+uses the archived size-25 lists and omits their exhaustive generation. It cannot establish completeness. Both modes run the full extension and companion tests. The manifest gives the batch totals. No solver or network is needed. Tests used a laptop with Python 3.12 and GCC 13.3.
+
+
+\subh{Part II\quad Distance six}
+The accompanying source directory contains the seed generator, the two layer generators, the two companion programs and a driver. From \texttt{distance6} on Linux with Python 3.10 or later and a C++20 compiler supporting unsigned 128-bit arithmetic, use
+\begin{verbatim}
+python3 -I -B verify.py --bound 82 --jobs 6 --chunk 150
+\end{verbatim}
+No candidate lists, third-party solvers or network access are required. The driver works in a temporary directory. It checks the presence of every seed, section and batch, and verifies every stored list using injectivity of its projections on all \(\binom83=56\) triples of coordinates. Two deliberately easier positive controls require successful extensions. The final line begins with \texttt{FULL REGENERATION PASSED}. For a portable build omit native instruction selection with \texttt{--portable}. The calculation uses exact integer comparisons. Hashes, row counts and visit counts in the manifest are reproducibility checks, not the proof of completeness.
+
+An earlier, weaker calculation can be reproduced with \texttt{--bound 84}. To exclude 85 words it suffices to test sizes \((22,21),(25,20),(28,19),(31,18)\). This run omits the two 21-word cases. Its conclusion does not entail the stronger bound. The full calculations use related programs. An independent implementation of the finite exclusions would be valuable.
+
+\newpage
+\subh{Contributions and scope}
+Vincent M. Stark directed the research question, the comparison with prior work and the verification requirements. OpenAI Codex (GPT-6) developed the mathematical arguments, implemented both searches, ran the calculations and drafted this manuscript. A separate Codex agent reviewed the reductions and selected source routines, verified distances in the archived Part I lists and checked the Part II log against its manifest. This internal audit did not independently regenerate the full searches. The proof is computational. The author identification and disclosure apply to the manuscript and software together. The numbers above are proposed results pending review.
+
+\subh{References}
+\fontsize{9.3}{11.4}\selectfont
+[1] K. S. Kapralov, \href{https://www.math.bas.bg/smb/2000_PK/tom_2000/pdf/179-183.pdf}{Optimal quaternary two-error-correcting codes of length 7 have 32 codewords}, \textit{Mathematics and Education in Mathematics} (2000), 179--183.
+
+[2] A. E. Brouwer, \href{https://aeb.win.tue.nl/codes/quaternary-1.html}{Small quaternary codes}, table of general quaternary codes, consulted in December 2026. See also G. T. Bogdanova, A. E. Brouwer, S. N. Kapralov and P. R. J. \"Osterg{\aa}rd, \doi{10.1023/A:1011275112159}{Error-Correcting Codes over an Alphabet of Four Elements}, \textit{Designs, Codes and Cryptography} 23 (2001), 333--342.
+
+[3] S. C. Polak, \doi{10.1007/s10623-017-0366-0}{New nonbinary code bounds based on divisibility arguments}, \textit{Designs, Codes and Cryptography} 86 (2018), 861--874.
+
+[4] A. Laaksonen and P. R. J. \"Osterg{\aa}rd, \href{https://www.cs.helsinki.fi/u/ahslaaks/codes/}{New lower bounds on error-correcting ternary, quaternary and quinary codes}, \textit{Proceedings of the Fifth International Castle Meeting on Coding Theory and Applications} (2017), 228--237. Code archive linked from the authors' page.
+
+[5] K$\Lambda$RMA Research, \doi{10.5281/zenodo.25627414}{nonbinary code bounds and certificates}, Zenodo release, December 2026. See the \href{https://github.com/karma012382/codetables-nonbinary-v1/tree/859a56d5121ab76abf27e39098de3c9407b84829}{archived repository} for the exact-size certificates used for comparison.
+
+[6] C. Vander Galien, \doi{10.5281/zenodo.25161090}{first release of the nonbinary code bounds and certificates}, Zenodo, December 2026. The pair certificate for \(A_4(11,5)\) excludes 6,226 words.
+\end{document}

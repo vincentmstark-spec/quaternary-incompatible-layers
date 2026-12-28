@@ -1,0 +1,62 @@
+{
+  "growth": [
+    "size 25 placements 9598",
+    "size 26 placements 46402",
+    "size 27 placements 119969",
+    "size 28 placements 189164",
+    "size 29 placements 185371",
+    "size 30 placements 110502",
+    "size 31 placements 36834",
+    "size 32 placements 5262",
+    "size 28 stored 8347",
+    "size 29 stored 2726"
+  ],
+  "grown28": {
+    "sha256": "b925797fb7c5a1b5b99a0551d89dab725276d552014316405332a217052e4137",
+    "rows": 8347,
+    "represented": 189164,
+    "visits": 1415236309
+  },
+  "grown29": {
+    "sha256": "f5129b9301dd147be834ad9e8d7960aeee748a5ef2a6cebfda7c50dce4d25d7c",
+    "rows": 2726,
+    "represented": 185371,
+    "visits": 141260729
+  },
+  "large25all": {
+    "sha256": "0f7e2fdd572f2219a754d382ddfa18c98d36ae505db60ab34bae51e5a7c28ac5",
+    "rows": 8206,
+    "represented": 167167,
+    "visits": 54273444572
+  },
+  "multi25all": {
+    "sha256": "a67a96b8ace80863a935d490c70e931be255c2273bed67ae188507f264281d92",
+    "rows": 1392,
+    "represented": 8813,
+    "visits": 26051927372
+  },
+  "regular25_0": {
+    "sha256": "63cd662ac3a1ce610dc14fc437377706cf894bd6f24297f921bfc0bd911fd6a7",
+    "rows": 19,
+    "represented": 19,
+    "visits": 404403012
+  },
+  "regular25_1": {
+    "sha256": "673a4216a577931ed0abc03d802b561626f877a423ca78e6a3d67e778b9c01b7",
+    "rows": 16,
+    "represented": 24,
+    "visits": 331884557
+  },
+  "regular25_2": {
+    "sha256": "7003c096726069ef43c344d7091cc699d077198a85c257b58adca8d5312cc518",
+    "rows": 39,
+    "represented": 60,
+    "visits": 631058740
+  },
+  "regular25_3": {
+    "sha256": "33f7d2848911ea53662d9d3befd76c6a745af4631f64051057c80eea2cfaf990",
+    "rows": 14,
+    "represented": 14,
+    "visits": 262901780
+  }
+}

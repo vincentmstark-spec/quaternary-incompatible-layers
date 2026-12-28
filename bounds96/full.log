@@ -1,0 +1,92 @@
+Mode full regeneration jobs 4
+size 7 columns 525 templates 3 placements 6009 classes 164 aut sizes {2: 43, 1: 105, 6: 6, 3: 5, 4: 3, 8: 1, 24: 1}
+size 8 columns 2135 templates 2 placements 2558 classes 34 aut sizes {2: 11, 1: 6, 4: 3, 6: 3, 192: 1, 32: 2, 16: 2, 8: 3, 64: 1, 24: 2}
+size 9 extensions before identifying duplicates 1
+CPU 2.106
+seconds 250.1 completed seeds 10 of 363
+seconds 532.5 completed seeds 20 of 363
+seconds 842.0 completed seeds 30 of 363
+seconds 842.0 completed seeds 40 of 363
+seconds 1130.5 completed seeds 50 of 363
+seconds 1364.2 completed seeds 60 of 363
+seconds 1687.5 completed seeds 70 of 363
+seconds 1882.5 completed seeds 80 of 363
+seconds 2085.8 completed seeds 90 of 363
+seconds 2241.3 completed seeds 100 of 363
+seconds 2378.8 completed seeds 110 of 363
+seconds 2623.6 completed seeds 120 of 363
+seconds 2712.3 completed seeds 130 of 363
+seconds 2937.0 completed seeds 140 of 363
+seconds 3060.5 completed seeds 150 of 363
+seconds 3180.3 completed seeds 160 of 363
+seconds 3243.3 completed seeds 170 of 363
+seconds 3373.8 completed seeds 180 of 363
+seconds 3705.3 completed seeds 190 of 363
+seconds 3929.0 completed seeds 200 of 363
+seconds 4145.3 completed seeds 210 of 363
+seconds 4217.5 completed seeds 220 of 363
+seconds 4360.4 completed seeds 230 of 363
+seconds 4610.6 completed seeds 240 of 363
+seconds 4668.7 completed seeds 250 of 363
+seconds 4897.7 completed seeds 260 of 363
+seconds 5214.3 completed seeds 270 of 363
+seconds 5215.7 completed seeds 280 of 363
+seconds 5274.4 completed seeds 290 of 363
+seconds 5432.8 completed seeds 300 of 363
+seconds 5569.1 completed seeds 310 of 363
+seconds 5682.5 completed seeds 320 of 363
+seconds 5686.2 completed seeds 330 of 363
+seconds 5731.9 completed seeds 340 of 363
+seconds 5744.2 completed seeds 350 of 363
+seconds 5762.6 completed seeds 360 of 363
+seconds 5762.6 completed seeds 363 of 363
+seconds 5763.3 large25all represented 167167 rows 8206 checked
+seconds 5763.4 multi25all represented 8813 rows 1392 checked
+seconds 5763.4 regular25_0 represented 19 rows 19 checked
+seconds 5763.4 regular25_1 represented 24 rows 16 checked
+seconds 5763.4 regular25_2 represented 60 rows 39 checked
+seconds 5763.5 regular25_3 represented 14 rows 14 checked
+size 25 placements 9598
+size 26 placements 46402
+size 27 placements 119969
+size 28 placements 189164
+size 29 placements 185371
+size 30 placements 110502
+size 31 placements 36834
+size 32 placements 5262
+size 28 stored 8347
+size 29 stored 2726
+seconds 5766.1 grown28 represented 189164 rows 8347 checked
+seconds 5766.3 grown29 represented 185371 rows 2726 checked
+seconds 5766.4 positive control 25 6 COMPANION FOUND at 0
+seconds 5766.4 positive control 29 21 COMPANION FOUND at 0
+seconds 5912.8 companion batches 25 of 523
+seconds 5936.6 companion batches 50 of 523
+seconds 5963.7 companion batches 75 of 523
+seconds 5990.1 companion batches 100 of 523
+seconds 6018.1 companion batches 125 of 523
+seconds 6044.3 companion batches 150 of 523
+seconds 6071.9 companion batches 175 of 523
+seconds 6126.7 companion batches 200 of 523
+seconds 6213.0 companion batches 225 of 523
+seconds 6271.5 companion batches 250 of 523
+seconds 6271.5 companion batches 275 of 523
+seconds 6271.5 companion batches 300 of 523
+seconds 6271.5 companion batches 325 of 523
+seconds 6271.5 companion batches 350 of 523
+seconds 6272.5 companion batches 375 of 523
+seconds 6274.1 companion batches 400 of 523
+seconds 6275.4 companion batches 425 of 523
+seconds 6276.7 companion batches 450 of 523
+seconds 6277.3 companion batches 475 of 523
+seconds 6277.7 companion batches 500 of 523
+seconds 6278.1 companion batches 523 of 523
+grown28 rows 8347 represented 189164 visits 1415236309
+grown29 rows 2726 represented 185371 visits 141260729
+large25all rows 8206 represented 167167 visits 54273444572
+multi25all rows 1392 represented 8813 visits 26051927372
+regular25_0 rows 19 represented 19 visits 404403012
+regular25_1 rows 16 represented 24 visits 331884557
+regular25_2 rows 39 represented 60 visits 631058740
+regular25_3 rows 14 represented 14 visits 262901780
+seconds 6278.2 FULL REGENERATION PASSED. The three exclusions give A_4(8,5) <= 96.
